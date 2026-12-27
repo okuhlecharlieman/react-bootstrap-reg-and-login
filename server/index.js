@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -7,9 +9,17 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
+const mongoUri = process.env.MONGODB_URI;
+if (!mongoUri) {
+  console.error(
+    "MONGODB_URI is not set. Copy server/.env.example to server/.env and set your connection string."
+  );
+  process.exit(1);
+}
+
 // Connect to MongoDB
 mongoose
-  .connect("mongodb+srv://okuhle:okuhle12@okuhle.devxb4e.mongodb.net/Login", {
+  .connect(mongoUri, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   })
